@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head><title>Productos</title></head>
+<body>
+<h2>Productos</h2>
+<form method="POST" action="/add_producto">
+<input type="text" name="nombre" placeholder="Nombre producto" required>
+<select name="id_categoria">
+{% for cat in categorias %}
+<option value="{{ cat.id }}">{{ cat.nombre }}</option>
+{% endfor %}
+</select>
+<button type="submit">Agregar</button>
+</form>
+<ul>
+{% for prod in productos %}
+<li>{{ prod.nombre }} - {{ prod.categoria }} <a href="/delete_producto/{{ prod.id }}">Eliminar</a></li>
+{% endfor %}
+</ul>
+<a href="/dashboard">Dashboard</a>
+</body></html>

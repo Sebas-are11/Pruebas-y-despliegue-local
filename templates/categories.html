@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head><title>Categorías</title></head>
+<body>
+<h2>Categorías</h2>
+<form method="POST" action="/add_categoria">
+<input type="text" name="nombre" placeholder="Nombre categoría" required>
+<button type="submit">Agregar</button>
+</form>
+<ul>
+{% for cat in categorias %}
+<li>{{ cat.nombre }} <a href="/delete_categoria/{{ cat.id }}">Eliminar</a></li>
+{% endfor %}
+</ul>
+<a href="/dashboard">Dashboard</a>
+</body></html>
